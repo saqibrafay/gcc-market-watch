@@ -1,0 +1,55 @@
+# Fetches prices/announcements, rebuilds the static site with fresh JSON,
+# and deploys it to GitHub Pages. Data is never committed to main.
+name: Update data and deploy
+
+on:
+  schedule:
+    # Roughly every 15 min during GCC trading hours (05:00-13:59 UTC, Sun-Fri).
+    # UAE trades Mon-Fri; the other five trade Sun-Thu. Cron is best-effort.
+    - cron: "*/15 5-13 * * 0-5"
+    # One off-hours run per day so closing prices settle.
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      # A failing adapter is recorded in health.json; it does not fail the job.
+      # PREVIOUS_DATA_URL lets the job extend index history it published earlier.
+      - run: npm run data
+        env:
+          PREVIOUS_DATA_URL: ${{ steps.pages.outputs.base_url }}/data/
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

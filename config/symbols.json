@@ -1,0 +1,51 @@
+{
+  "$comment": "Optional overrides only. Which stocks appear comes from TradingView's screener (top 30 by market cap per exchange). An entry here, matched by tvSymbol, replaces the English name, adds an Arabic name, or sets a fallback sector. verified and marketCap are unused.",
+  "symbols": [
+    { "symbol": "2222", "exchange": "TADAWUL", "country": "SA", "name": "Saudi Aramco", "nameAr": "أرامكو السعودية", "sector": "Energy", "tvSymbol": "TADAWUL:2222", "verified": false },
+    { "symbol": "1120", "exchange": "TADAWUL", "country": "SA", "name": "Al Rajhi Bank", "nameAr": "مصرف الراجحي", "sector": "Banks", "tvSymbol": "TADAWUL:1120", "verified": false },
+    { "symbol": "1180", "exchange": "TADAWUL", "country": "SA", "name": "Saudi National Bank", "nameAr": "البنك الأهلي السعودي", "sector": "Banks", "tvSymbol": "TADAWUL:1180", "verified": false },
+    { "symbol": "1150", "exchange": "TADAWUL", "country": "SA", "name": "Alinma Bank", "nameAr": "مصرف الإنماء", "sector": "Banks", "tvSymbol": "TADAWUL:1150", "verified": false },
+    { "symbol": "1010", "exchange": "TADAWUL", "country": "SA", "name": "Riyad Bank", "nameAr": "بنك الرياض", "sector": "Banks", "tvSymbol": "TADAWUL:1010", "verified": false },
+    { "symbol": "2010", "exchange": "TADAWUL", "country": "SA", "name": "SABIC", "nameAr": "سابك", "sector": "Materials", "tvSymbol": "TADAWUL:2010", "verified": false },
+    { "symbol": "1211", "exchange": "TADAWUL", "country": "SA", "name": "Ma'aden", "nameAr": "معادن", "sector": "Materials", "tvSymbol": "TADAWUL:1211", "verified": false },
+    { "symbol": "7010", "exchange": "TADAWUL", "country": "SA", "name": "stc", "nameAr": "إس تي سي", "sector": "Telecom", "tvSymbol": "TADAWUL:7010", "verified": false },
+    { "symbol": "2082", "exchange": "TADAWUL", "country": "SA", "name": "ACWA Power", "nameAr": "أكوا باور", "sector": "Utilities", "tvSymbol": "TADAWUL:2082", "verified": false },
+    { "symbol": "2280", "exchange": "TADAWUL", "country": "SA", "name": "Almarai", "nameAr": "المراعي", "sector": "Consumer Staples", "tvSymbol": "TADAWUL:2280", "verified": false },
+
+    { "symbol": "EMAAR", "exchange": "DFM", "country": "AE", "name": "Emaar Properties", "sector": "Real Estate", "tvSymbol": "DFM:EMAAR", "verified": false },
+    { "symbol": "EMIRATESNBD", "exchange": "DFM", "country": "AE", "name": "Emirates NBD", "sector": "Banks", "tvSymbol": "DFM:EMIRATESNBD", "verified": false },
+    { "symbol": "DIB", "exchange": "DFM", "country": "AE", "name": "Dubai Islamic Bank", "sector": "Banks", "tvSymbol": "DFM:DIB", "verified": false },
+    { "symbol": "DEWA", "exchange": "DFM", "country": "AE", "name": "Dubai Electricity & Water", "sector": "Utilities", "tvSymbol": "DFM:DEWA", "verified": false },
+    { "symbol": "SALIK", "exchange": "DFM", "country": "AE", "name": "Salik", "sector": "Industrials", "tvSymbol": "DFM:SALIK", "verified": false },
+
+    { "symbol": "IHC", "exchange": "ADX", "country": "AE", "name": "International Holding Co.", "sector": "Industrials", "tvSymbol": "ADX:IHC", "verified": false },
+    { "symbol": "FAB", "exchange": "ADX", "country": "AE", "name": "First Abu Dhabi Bank", "sector": "Banks", "tvSymbol": "ADX:FAB", "verified": false },
+    { "symbol": "ADNOCGAS", "exchange": "ADX", "country": "AE", "name": "ADNOC Gas", "sector": "Energy", "tvSymbol": "ADX:ADNOCGAS", "verified": false },
+    { "symbol": "ALDAR", "exchange": "ADX", "country": "AE", "name": "Aldar Properties", "sector": "Real Estate", "tvSymbol": "ADX:ALDAR", "verified": false },
+    { "symbol": "EAND", "exchange": "ADX", "country": "AE", "name": "e&", "sector": "Telecom", "tvSymbol": "ADX:EAND", "verified": false },
+
+    { "symbol": "QNBK", "exchange": "QSE", "country": "QA", "name": "QNB Group", "sector": "Banks", "tvSymbol": "QSE:QNBK", "verified": false },
+    { "symbol": "IQCD", "exchange": "QSE", "country": "QA", "name": "Industries Qatar", "sector": "Industrials", "tvSymbol": "QSE:IQCD", "verified": false },
+    { "symbol": "QIBK", "exchange": "QSE", "country": "QA", "name": "Qatar Islamic Bank", "sector": "Banks", "tvSymbol": "QSE:QIBK", "verified": false },
+    { "symbol": "ORDS", "exchange": "QSE", "country": "QA", "name": "Ooredoo", "sector": "Telecom", "tvSymbol": "QSE:ORDS", "verified": false },
+    { "symbol": "MARK", "exchange": "QSE", "country": "QA", "name": "Masraf Al Rayan", "sector": "Banks", "tvSymbol": "QSE:MARK", "verified": false },
+
+    { "symbol": "NBK", "exchange": "BK", "country": "KW", "name": "National Bank of Kuwait", "sector": "Banks", "tvSymbol": "KSE:NBK", "verified": true },
+    { "symbol": "KFH", "exchange": "BK", "country": "KW", "name": "Kuwait Finance House", "sector": "Banks", "tvSymbol": "KSE:KFH", "verified": false },
+    { "symbol": "BOUBYAN", "exchange": "BK", "country": "KW", "name": "Boubyan Bank", "sector": "Banks", "tvSymbol": "KSE:BOUBYAN", "verified": false },
+    { "symbol": "ZAIN", "exchange": "BK", "country": "KW", "name": "Zain", "sector": "Telecom", "tvSymbol": "KSE:ZAIN", "verified": false },
+    { "symbol": "AGLTY", "exchange": "BK", "country": "KW", "name": "Agility", "sector": "Industrials", "tvSymbol": "KSE:AGLTY", "verified": false },
+
+    { "symbol": "ALBH", "exchange": "BHB", "country": "BH", "name": "Aluminium Bahrain (Alba)", "sector": "Materials", "tvSymbol": "BAHRAIN:ALBH", "verified": false },
+    { "symbol": "NBB", "exchange": "BHB", "country": "BH", "name": "National Bank of Bahrain", "sector": "Banks", "tvSymbol": "BAHRAIN:NBB", "verified": false },
+    { "symbol": "BEYON", "exchange": "BHB", "country": "BH", "name": "Beyon", "sector": "Telecom", "tvSymbol": "BAHRAIN:BEYON", "verified": false },
+    { "symbol": "BBK", "exchange": "BHB", "country": "BH", "name": "BBK", "sector": "Banks", "tvSymbol": "BAHRAIN:BBK", "verified": false },
+    { "symbol": "GFH", "exchange": "BHB", "country": "BH", "name": "GFH Financial Group", "sector": "Financials", "tvSymbol": "BAHRAIN:GFH", "verified": false },
+
+    { "symbol": "BKMB", "exchange": "MSX", "country": "OM", "name": "Bank Muscat", "sector": "Banks", "tvSymbol": "MSX:BKMB", "verified": false },
+    { "symbol": "OTEL", "exchange": "MSX", "country": "OM", "name": "Omantel", "sector": "Telecom", "tvSymbol": "MSX:OTEL", "verified": false },
+    { "symbol": "OQGN", "exchange": "MSX", "country": "OM", "name": "OQ Gas Networks", "sector": "Energy", "tvSymbol": "MSX:OQGN", "verified": false },
+    { "symbol": "BKSB", "exchange": "MSX", "country": "OM", "name": "Bank Sohar International", "sector": "Banks", "tvSymbol": "MSX:BKSB", "verified": false },
+    { "symbol": "ABOB", "exchange": "MSX", "country": "OM", "name": "Ahli Bank", "sector": "Banks", "tvSymbol": "MSX:ABOB", "verified": false }
+  ]
+}
