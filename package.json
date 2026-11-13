@@ -1,0 +1,20 @@
+{
+  "name": "gcc-market-watch",
+  "private": true,
+  "description": "Open-source, $0 market dashboard for all six GCC exchanges",
+  "license": "MIT",
+  "workspaces": [
+    "apps/web",
+    "data-jobs"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "data": "npm run update -w data-jobs",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present"
+  }
+}

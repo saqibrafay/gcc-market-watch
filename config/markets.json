@@ -1,0 +1,171 @@
+{
+  "$comment": "Exchanges and their main index. Prices for every exchange come from TradingView's screener (tvMarket). yahooSuffix is used only to backfill a year of daily stock history where Yahoo has it. usdPerUnit converts market caps for the cross-GCC heatmap; all GCC currencies except KWD are hard-pegged, KWD is basket-pegged and approximate. hours are scheduled local trading hours (approximate, verify against each exchange; public holidays are not modelled). tickers (optional) is a regex that selects which screener tickers belong to this market: Saudi main-market and Nomu stocks share the TADAWUL prefix, and Nomu tickers are 9xxx.",
+  "countries": [
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "nameAr": "السعودية",
+      "currency": "SAR",
+      "usdPerUnit": 0.26667,
+      "exchanges": [
+        {
+          "id": "TADAWUL",
+          "name": "Saudi Exchange",
+          "tvPrefix": "TADAWUL",
+          "yahooSuffix": ".SR",
+          "timezone": "Asia/Riyadh",
+          "tradingDays": "Sun-Thu",
+          "index": { "name": "TASI", "tvSymbol": "TADAWUL:TASI", "verified": true },
+          "website": "https://www.saudiexchange.sa",
+          "hours": { "open": "10:00", "close": "15:00" },
+          "utcOffset": 3,
+          "short": "Saudi",
+          "tickers": "^[0-8][0-9]{3}$"
+        },
+        {
+          "id": "NOMU",
+          "name": "Nomu Parallel Market",
+          "tvPrefix": "TADAWUL",
+          "yahooSuffix": ".SR",
+          "timezone": "Asia/Riyadh",
+          "tradingDays": "Sun-Thu",
+          "index": { "name": "Nomu Capped", "tvSymbol": "TADAWUL:NOMUC", "verified": true },
+          "website": "https://www.saudiexchange.sa",
+          "hours": { "open": "10:00", "close": "15:00" },
+          "utcOffset": 3,
+          "short": "Nomu",
+          "tickers": "^9[0-9]{3}$"
+        }
+      ],
+      "tvMarket": "ksa"
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "nameAr": "الإمارات",
+      "currency": "AED",
+      "usdPerUnit": 0.27229,
+      "exchanges": [
+        {
+          "id": "DFM",
+          "name": "Dubai Financial Market",
+          "tvPrefix": "DFM",
+          "yahooSuffix": ".AE",
+          "timezone": "Asia/Dubai",
+          "tradingDays": "Mon-Fri",
+          "index": { "name": "DFM General", "tvSymbol": "DFM:DFMGI", "verified": true },
+          "website": "https://www.dfm.ae",
+          "hours": { "open": "10:00", "close": "15:00" },
+          "utcOffset": 4,
+          "short": "Dubai"
+        },
+        {
+          "id": "ADX",
+          "name": "Abu Dhabi Securities Exchange",
+          "tvPrefix": "ADX",
+          "yahooSuffix": null,
+          "timezone": "Asia/Dubai",
+          "tradingDays": "Mon-Fri",
+          "index": { "name": "FTSE ADX General", "tvSymbol": "ADX:FADGI", "verified": true },
+          "website": "https://www.adx.ae",
+          "hours": { "open": "10:00", "close": "15:00" },
+          "utcOffset": 4,
+          "short": "Abu Dhabi"
+        }
+      ],
+      "tvMarket": "uae"
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "nameAr": "قطر",
+      "currency": "QAR",
+      "usdPerUnit": 0.27473,
+      "exchanges": [
+        {
+          "id": "QSE",
+          "name": "Qatar Stock Exchange",
+          "tvPrefix": "QSE",
+          "yahooSuffix": ".QA",
+          "timezone": "Asia/Qatar",
+          "tradingDays": "Sun-Thu",
+          "index": { "name": "QE General", "tvSymbol": "QSE:GNRI", "verified": true },
+          "website": "https://www.qe.com.qa",
+          "hours": { "open": "09:30", "close": "13:15" },
+          "utcOffset": 3,
+          "short": "Qatar"
+        }
+      ],
+      "tvMarket": "qatar"
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "nameAr": "الكويت",
+      "currency": "KWD",
+      "usdPerUnit": 3.26,
+      "exchanges": [
+        {
+          "id": "BK",
+          "name": "Boursa Kuwait",
+          "tvPrefix": "KSE",
+          "yahooSuffix": ".KW",
+          "timezone": "Asia/Kuwait",
+          "tradingDays": "Sun-Thu",
+          "index": { "name": "Premier Market", "tvSymbol": "KSE:BKP", "verified": true },
+          "website": "https://www.boursakuwait.com.kw",
+          "hours": { "open": "09:00", "close": "12:40" },
+          "utcOffset": 3,
+          "short": "Kuwait"
+        }
+      ],
+      "tvMarket": "kuwait"
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "nameAr": "البحرين",
+      "currency": "BHD",
+      "usdPerUnit": 2.6596,
+      "exchanges": [
+        {
+          "id": "BHB",
+          "name": "Bahrain Bourse",
+          "tvPrefix": "BAHRAIN",
+          "yahooSuffix": null,
+          "timezone": "Asia/Bahrain",
+          "tradingDays": "Sun-Thu",
+          "index": { "name": "All Share", "tvSymbol": "BAHRAIN:BHBX", "verified": true },
+          "website": "https://www.bahrainbourse.com",
+          "hours": { "open": "09:30", "close": "13:00" },
+          "utcOffset": 3,
+          "short": "Bahrain"
+        }
+      ],
+      "tvMarket": "bahrain"
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "nameAr": "عُمان",
+      "currency": "OMR",
+      "usdPerUnit": 2.6008,
+      "exchanges": [
+        {
+          "id": "MSX",
+          "name": "Muscat Stock Exchange",
+          "tvPrefix": "MSX",
+          "yahooSuffix": null,
+          "timezone": "Asia/Muscat",
+          "tradingDays": "Sun-Thu",
+          "index": { "name": "MSX 30", "tvSymbol": "MSX:MSX30", "verified": true },
+          "website": "https://www.msx.om",
+          "hours": { "open": "10:00", "close": "13:00" },
+          "utcOffset": 4,
+          "short": "Oman"
+        }
+      ],
+      "tvMarket": "oman"
+    }
+  ]
+}

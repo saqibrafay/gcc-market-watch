@@ -1,0 +1,19 @@
+{
+  "name": "@gcc/data-jobs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "tsx run.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
