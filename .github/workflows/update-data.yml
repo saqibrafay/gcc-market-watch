@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      pages_configured: ${{ steps.pages.outcome == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +49,7 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages_configured == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
