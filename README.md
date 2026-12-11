@@ -12,6 +12,8 @@ A free, open dashboard for all six GCC stock exchanges: Saudi Arabia, UAE (DFM a
 - A scheduled GitHub Actions job runs one adapter per exchange, writes JSON (`quotes.json`, `indices.json`, `heatmap.json`, `history/*.json`, `health.json`), builds the site with that JSON and deploys it to GitHub Pages. Nothing is committed to `main` on each run.
 - Each exchange is an isolated adapter. If one breaks, the rest keep updating and the UI shows the failing source.
 
+Before the first deployment, enable GitHub Pages in the repository's **Settings → Pages** and set the build and deployment source to **GitHub Actions**. The workflow token can deploy to an enabled Pages site, but cannot enable Pages itself.
+
 ## Run locally
 
 Requires Node 20.19+.
