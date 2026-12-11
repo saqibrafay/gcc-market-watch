@@ -36,6 +36,7 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+          token: ${{ secrets.PAGES_TOKEN }}
       # A failing adapter is recorded in health.json; it does not fail the job.
       # PREVIOUS_DATA_URL lets the job extend index history it published earlier.
       - run: npm run data
