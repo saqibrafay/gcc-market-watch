@@ -24,6 +24,10 @@ npm run dev    # http://localhost:5173
 
 Other scripts: `npm run typecheck`, `npm test`, `npm run build`.
 
+## GitHub Pages setup
+
+The data workflow enables Pages when needed. Add a repository secret named `PAGES_TOKEN` containing a fine-grained personal access token with Pages read and write access to this repository; `GITHUB_TOKEN` cannot enable Pages.
+
 ## Layout
 
 ```
