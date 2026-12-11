@@ -34,13 +34,12 @@ jobs:
       - run: npm ci
       - id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        continue-on-error: true
       # A failing adapter is recorded in health.json; it does not fail the job.
       # PREVIOUS_DATA_URL lets the job extend index history it published earlier.
       - run: npm run data
         env:
-          PREVIOUS_DATA_URL: ${{ steps.pages.outputs.base_url }}/data/
+          PREVIOUS_DATA_URL: ${{ steps.pages.outputs.base_url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}/data/
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
