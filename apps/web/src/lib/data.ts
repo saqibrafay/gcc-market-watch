@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fmtTime, ownZone } from "./clock";
 import type { Bar, IndexQuote, Quote, QuotesFile, Replay } from "../../../../data-jobs/core/schema";
 
 export type { Bar, IndexQuote, Quote, QuotesFile, Replay };
@@ -55,14 +56,10 @@ export function fmtPrice(n: number) {
   return n.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 }
 
+/** "24 Dec, 11:21 pm", on the visitor's clock. */
 export function fmtWhen(iso: string, locale: string) {
-  return new Date(iso).toLocaleString(locale, {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Asia/Riyadh",
-  });
+  const at = new Date(iso);
+  const day = at.toLocaleDateString(locale, { day: "numeric", month: "short" });
+  return `${day}, ${fmtTime(at, { zone: ownZone(), locale })}`.replace(", ", locale.startsWith("ar") ? "، " : ", ");
 }
 

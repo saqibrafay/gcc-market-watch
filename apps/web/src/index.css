@@ -4,8 +4,8 @@
   GCC Market Watch: a pearl merchant's table.
 
   - The cloth is red after the red cloth bundle a Gulf pearl merchant carried. It is the only large colour on the page.
-  - White means rose and black means fell, everywhere: pearls, tables, bars and
-    candles. No red/green, so it reads the same with any colour vision.
+  - On the cloth, white pearls rose and black pearls fell. On the page below, brass rose and cloth red fell.
+    Position and sign always say it too, for anyone who can't tell the two apart.
   - Brass (sieves, scales, focus rings) marks the things you can handle.
   - Under the cloth sits the ledger: plain, bright and dense.
 */
@@ -26,9 +26,10 @@
 
 :root {
   --cloth: #8f1828;
-  --rise: #ffffff;
-  --fall: #1d1013;
-  --edge: #26070e;
+  --rise: #b88125;
+  --fall: #9c1a31;
+  --rise-text: #7d560f;
+  --fall-text: #9c1a31;
   --tv-panel: #ffffff;
   --shadow-pop: 0 24px 60px -16px rgb(38 7 14 / 0.5), 0 0 0 1px rgb(38 7 14 / 0.08);
 }
@@ -44,9 +45,10 @@
   --color-accent: #f3c56f;
 
   --cloth: #4a0f1e;
-  --rise: #f7f1ef;
-  --fall: #080506;
-  --edge: #a4868c;
+  --rise: #e5b45c;
+  --fall: #bd304c;
+  --rise-text: #f3c56f;
+  --fall-text: #f08a99;
   --tv-panel: #000000;
   --shadow-pop: 0 24px 60px -16px rgb(0 0 0 / 0.8), 0 0 0 1px var(--color-line);
 }
@@ -339,8 +341,42 @@ button {
   background: radial-gradient(circle at 34% 30%, #d9cfd0 8%, #978a8c 50%, #6d6163 100%);
 }
 
+/* Trading hours: name, bar and times in a line; on phones the bar drops under them. */
+.hours-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+}
+.hours-bar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+@media (min-width: 640px) {
+  .hours-row {
+    grid-template-columns: 9.5rem minmax(0, 1fr) 9.5rem;
+  }
+  .hours-bar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
 /* ---------- the ledger ---------- */
 
+/* Off the cloth, plain dots in the colours of the bars. */
+.ledger .ball {
+  box-shadow: none;
+}
+.ledger .ball-up {
+  background: var(--rise);
+}
+.ledger .ball-down {
+  background: var(--fall);
+}
+.ledger .ball-flat {
+  background: var(--color-dim);
+}
 .ledger {
   max-width: 1360px;
   margin: 0 auto;

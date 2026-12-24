@@ -36,3 +36,29 @@ export function sectorPerformance(quotes: Quote[]): SectorStat[] {
 
 export const totalCapUsd = (quotes: Quote[]) => quotes.reduce((sum, q) => sum + (q.marketCapUsd ?? 0), 0);
 export const totalTradedUsd = (quotes: Quote[]) => quotes.reduce((sum, q) => sum + valueTradedUsd(q), 0);
+
+/** Average change of a group, counting bigger companies for more. Undefined when nobody has the figure. */
+export function averageMove(quotes: Quote[], get: (q: Quote) => number | undefined): number | undefined {
+  if (quotes.length === 1) return get(quotes[0]!);
+  let cap = 0;
+  let sum = 0;
+  for (const q of quotes) {
+    const v = get(q);
+    if (v === undefined || !q.marketCapUsd) continue;
+    cap += q.marketCapUsd;
+    sum += v * q.marketCapUsd;
+  }
+  return cap ? sum / cap : undefined;
+}
+
+/** The `n` companies nearest to one in market value, by ratio, largest first. */
+export function closestInSize(q: Quote, among: Quote[], n: number): Quote[] {
+  const size = q.marketCapUsd;
+  if (!size) return [];
+  const far = (x: Quote) => Math.abs(Math.log(x.marketCapUsd! / size));
+  return among
+    .filter((x) => x.marketCapUsd && x.tvSymbol !== q.tvSymbol)
+    .sort((a, b) => far(a) - far(b))
+    .slice(0, n)
+    .sort((a, b) => b.marketCapUsd! - a.marketCapUsd!);
+}

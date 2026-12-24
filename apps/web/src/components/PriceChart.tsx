@@ -80,10 +80,10 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
         .addSeries(CandlestickSeries, {
           upColor: css("--rise"),
           downColor: css("--fall"),
-          wickUpColor: css("--edge"),
-          wickDownColor: css("--edge"),
-          borderUpColor: css("--edge"),
-          borderDownColor: css("--edge"),
+          wickUpColor: css("--rise"),
+          wickDownColor: css("--fall"),
+          borderUpColor: css("--rise"),
+          borderDownColor: css("--fall"),
           priceLineVisible: false,
         })
         .setData(bars.map((b) => ({ time: time(b), open: b.open, high: b.high, low: b.low, close: b.close })));

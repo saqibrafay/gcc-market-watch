@@ -19,7 +19,7 @@ This is that table, holding today's stock market: more than 800 companies on 13 
 | A pile | A market or a sector |
 | A strand | A share price. One pearl a day, bigger when more shares changed hands |
 
-White for up and black for down is our own rule, not a pearling tradition. It also means you never have to tell red from green.
+White for up and black for down is our own rule, not a pearling tradition. The tables and charts under the cloth use the brass of the sieves for up and the red of the cloth for down.
 
 ## Things to do
 
@@ -31,7 +31,9 @@ White for up and black for down is our own rule, not a pearling tradition. It al
 - **Sort.** Group pearls by market or sector, or lay them out by how far they moved today, over a week, over a month or this year.
 - **Rest on a pearl** for its price and a three-month chart. Click it for the strand, with candles, financials and news underneath.
 - **Sweep** the cloth with your mouse. The pearls roll back.
-- **Share it.** The address holds the whole view, down to the sieve and the week of the replay.
+- **Filter.** Narrow the full list by market, sector, size and how each company moved today.
+- **Your own time.** Trading hours are shown in the time of the place you are in, or in Riyadh time.
+- **Share it.** The address holds the whole view, down to the sieve, the filters and the week of the replay.
 - **Read it in Arabic**, right to left, company names included where we have them.
 - **Search** with <kbd>Ctrl</kbd> <kbd>K</kbd>, switch to lamplight, turn on the sound of pearls landing, or save the table as a picture.
 

@@ -1,6 +1,6 @@
 import { fmtPct } from "../lib/data";
 
-/** A % change: white pearl for a rise, black for a fall. The sign says it too. */
+/** A % change with its dot: pearls on the cloth, brass and red on the page. The sign says it too. */
 export default function ChangePill({ pct, ball = true }: { pct: number | undefined; ball?: boolean }) {
   if (pct == null) return <span className="num text-dim">–</span>;
   const kind = pct >= 0.005 ? "up" : pct <= -0.005 ? "down" : "flat";

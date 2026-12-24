@@ -237,15 +237,17 @@ export function parseScan(data: ScanResponse): TvRow[] {
   return rows;
 }
 
-const LEGAL_SUFFIX =
-  /[\s,.]+(K\.?S\.?C\.?[CP]?|P\.?L\.?C\.?|Limited|P\.?J\.?S\.?C\.?|Q\.?P\.?S\.?C\.?|Q\.?S\.?C\.?|S\.?A\.?O\.?G\.?|S\.?A\.?O\.?C\.?|B\.?S\.?C\.?|PJSC|PSC|Co|Company|Corp|Ltd)\.?$/i;
+// Company forms, however they are spaced or dotted: "K.S.C.", "Q. S. C", "SAKC".
+const FORMS = ["KSCC", "KSCP", "KSC", "KPSC", "KCSC", "KSHC", "SAKC", "SAKP", "SAK", "CSC", "PRJSC", "PJSC", "PSC", "QPSC", "QSPC", "PQSC", "QSC", "SAOG", "SAOC", "BSC", "PLC", "LLC"];
+const LEGAL_SUFFIX = new RegExp(`(?:[\\s,.]+|(?<=Company))(?:${FORMS.map((f) => [...f].join("[.\\s]*")).join("|")}|Limited|Closed|Class A|Co|Company|Corp|Ltd)\\.?$`, "i");
+const LOOSE_END = /[\s,–-]+$/;
 const PARENTHETICAL = /\s*\([^)]*\)\s*$/;
 
 /** "Kuwait Finance House K.S.C." → "Kuwait Finance House"; ALL-CAPS names → Title Case. */
 export function cleanName(description: string): string {
   let name = description.trim();
-  for (let i = 0; i < 4; i++) {
-    const next = name.replace(PARENTHETICAL, "").replace(LEGAL_SUFFIX, "").trim();
+  for (let i = 0; i < 6; i++) {
+    const next = name.replace(LOOSE_END, "").replace(PARENTHETICAL, "").replace(LEGAL_SUFFIX, "").trim();
     if (next === name || !next) break;
     name = next;
   }

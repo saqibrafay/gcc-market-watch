@@ -92,8 +92,22 @@ export function minutesToOpen(s: Session, now: Date, shut: Shut = NOBODY) {
   return Infinity;
 }
 
-export const fmtClock = (mins: number) =>
-  `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+/** The start of that day in Riyadh, in milliseconds. */
+export const riyadhMidnight = (at: Date) => Date.parse(`${riyadhDate(at)}T00:00:00Z`) - RIYADH_OFFSET * 3_600_000;
+
+/** The session running now, or the next one, as moments in time. */
+export function nextSession(s: Session, now: Date, shut: Shut = NOBODY) {
+  const midnight = riyadhMidnight(now);
+  const { day } = riyadhClock(now);
+  let d = 0;
+  for (; d <= 7; d++) {
+    if (!tradesOn((day + d) % 7, s.exchange.tradingDays)) continue;
+    if (d === 0 && (shut.has(s.countryCode) || now.getTime() >= midnight + s.close * 60_000)) continue;
+    break;
+  }
+  const at = (min: number) => new Date(midnight + (d * 1440 + min) * 60_000);
+  return { opens: at(s.open), closes: at(s.close) };
+}
 
 /** One-line market status, e.g. "3 of 7 markets open" or "Markets closed, Kuwait opens in 1d 17h". */
 export function marketStatus(now: Date, t: Strings, list: Session[] = mainSessions, shut: Shut = NOBODY) {
@@ -105,12 +119,12 @@ export function marketStatus(now: Date, t: Strings, list: Session[] = mainSessio
   return list.length === 1 ? t.closed(wait) : t.allClosed(t.market(next.exchange), wait);
 }
 
-/** Current time, refreshed every 30 seconds. */
+/** Current time, refreshed as each minute begins. */
 export function useNow() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(id);
-  }, []);
+    const id = setTimeout(() => setNow(new Date()), 60_000 - (Date.now() % 60_000) + 20);
+    return () => clearTimeout(id);
+  }, [now]);
   return now;
 }

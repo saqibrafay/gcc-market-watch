@@ -3,31 +3,24 @@ import MarketHours from "../components/MarketHours";
 import Newcomers from "../components/Newcomers";
 import MarketTable from "../components/MarketTable";
 import Movers from "../components/Movers";
-import SectorBars from "../components/SectorBars";
+import SectorBars, { toSector } from "../components/SectorBars";
 import { useStrings } from "../i18n";
 import type { IndexQuote, Quote } from "../lib/data";
+import { type Narrow } from "../lib/narrow";
 import { href } from "../lib/route";
 
-export default function GulfLedger({ quotes, indices, asOf, loading }: { quotes: Quote[]; indices: IndexQuote[]; asOf?: string; loading: boolean }) {
+export default function GulfLedger({ quotes, indices, asOf, loading, narrow, onNarrow }: { quotes: Quote[]; indices: IndexQuote[]; asOf?: string; loading: boolean; narrow: Narrow; onNarrow: (n: Narrow) => void }) {
   const t = useStrings();
   if (quotes.length === 0) return <p className="note">{loading ? t.loading : t.noneYet}</p>;
   return (
     <div className="space-y-16">
-      <div className="grid grid-cols-1 gap-x-14 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
-        <section aria-labelledby="indices">
-          <h2 id="indices" className="mb-2">
-            {t.indices}
-          </h2>
-          <IndexList indices={indices} quotes={quotes} />
-        </section>
-        <Movers quotes={quotes} rows={8} />
-        <section aria-labelledby="sectors" className="md:col-span-2 xl:col-span-1">
-          <h2 id="sectors" className="mb-2">
-            {t.sectorsToday}
-          </h2>
-          <SectorBars quotes={quotes} />
-        </section>
-      </div>
+      <section aria-labelledby="indices">
+        <h2 id="indices">{t.indices}</h2>
+        <p className="note mt-1 mb-2">{t.splitNote}</p>
+        <IndexList indices={indices} quotes={quotes} />
+      </section>
+      <Movers quotes={quotes} />
+      <SectorBars quotes={quotes} chosen={narrow.sector} onChoose={(sector) => onNarrow(toSector(narrow, sector))} />
 
       {asOf && <Newcomers quotes={quotes} asOf={asOf} />}
 
@@ -38,7 +31,8 @@ export default function GulfLedger({ quotes, indices, asOf, loading }: { quotes:
         <MarketTable
           quotes={quotes}
           showMarket
-          selected={null}
+          narrow={narrow}
+          onNarrow={onNarrow}
           onSelect={(q) => {
             window.location.hash = href(q.country, q.exchange, q.symbol);
           }}

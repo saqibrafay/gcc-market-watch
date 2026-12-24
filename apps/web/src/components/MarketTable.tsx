@@ -1,10 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useStrings } from "../i18n";
 import { fmtPrice, type Quote } from "../lib/data";
 import { allExchanges } from "../lib/markets";
+import { ALL, narrowed, passes, type Narrow } from "../lib/narrow";
 import { valueTradedUsd } from "../lib/stats";
 import { fold, wordsOf } from "../lib/text";
 import ChangePill from "./ChangePill";
+import Filters from "./Filters";
 import Logo from "./Logo";
 
 type SortKey = "name" | "sector" | "price" | "changePct" | "perfWeek" | "perfMonth" | "perfYtd" | "marketCapUsd" | "traded";
@@ -22,19 +24,39 @@ const COLUMNS: { key: SortKey; text?: boolean; hide?: string }[] = [
 ];
 
 const PAGE = 25;
+/** A list this short needs no search or filters. */
+const FEW = 8;
 const markets = new Map(allExchanges.map(({ exchange }) => [exchange.id, exchange]));
 
-type Props = { quotes: Quote[]; selected: string | null; onSelect: (q: Quote) => void; /** Name each company's market, for lists that span several. */ showMarket?: boolean };
+type Props = { quotes: Quote[]; /** The menus; left out, there are none. */ narrow?: Narrow; onNarrow?: (n: Narrow) => void; onSelect: (q: Quote) => void; /** Name each company's market, for lists that span several. */ showMarket?: boolean };
 
-/** Every company in a market: filter by typing, sort by any column. */
-export default function MarketTable({ quotes, selected, onSelect, showMarket = false }: Props) {
+/** Every company in a market: search by typing, narrow by menu, sort by any column. */
+export default function MarketTable({ quotes, narrow = ALL, onNarrow, onSelect, showMarket = false }: Props) {
   const t = useStrings();
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "marketCapUsd", dir: -1 });
   const [filter, setFilter] = useState("");
   const [shown, setShown] = useState(PAGE);
 
-  const rows = useMemo(() => {
+  const box = useRef<HTMLDivElement>(null);
+
+  // Coming back from a company, or by a link with filters, lands on the list they were for.
+  useEffect(() => {
+    if (narrowed(narrow)) box.current?.parentElement?.scrollIntoView({ block: "start", behavior: "instant" });
+    // Only on arriving.
+  }, []);
+  useEffect(() => setShown(PAGE), [narrow, filter]);
+
+  const found = useMemo(() => {
     const words = wordsOf(filter);
+    if (words.length === 0) return quotes;
+    return quotes.filter((q) => {
+      const m = markets.get(q.exchange)!;
+      const hay = fold(`${q.name} ${q.symbol} ${q.sector} ${t.sector(q.sector)} ${q.nameAr ?? ""} ${m.short} ${t.market(m)}`);
+      return words.every((w) => hay.includes(w));
+    });
+  }, [quotes, filter, t]);
+
+  const rows = useMemo(() => {
     const value = (q: Quote): string | number =>
       sort.key === "traded"
         ? valueTradedUsd(q)
@@ -43,27 +65,22 @@ export default function MarketTable({ quotes, selected, onSelect, showMarket = f
           : sort.key === "sector"
             ? t.sector(q.sector)
             : (q[sort.key] ?? -Infinity);
-    return quotes
-      .filter((q) => {
-        if (words.length === 0) return true;
-        const m = markets.get(q.exchange)!;
-        const hay = fold(`${q.name} ${q.symbol} ${q.sector} ${t.sector(q.sector)} ${q.nameAr ?? ""} ${m.short} ${t.market(m)}`);
-        return words.every((w) => hay.includes(w));
-      })
+    return found
+      .filter((q) => passes(q, narrow))
       .sort((a, b) => {
         const va = value(a);
         const vb = value(b);
         if (typeof va === "string") return va.localeCompare(String(vb), t.code) * sort.dir;
         return (va < (vb as number) ? -1 : va > (vb as number) ? 1 : 0) * sort.dir;
       });
-  }, [quotes, filter, sort, t]);
+  }, [found, narrow, sort, t]);
 
   const visible = rows.slice(0, shown);
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center gap-3 pb-3">
-        <label className="flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-line px-4 focus-within:border-accent sm:max-w-sm">
+    <div ref={box}>
+      <div className={quotes.length > FEW || narrowed(narrow) ? "flex flex-wrap items-center gap-x-3 gap-y-2 pb-3" : "hidden"}>
+        <label className="flex h-10 min-w-0 basis-full items-center gap-2.5 rounded-full border border-line px-4 focus-within:border-accent sm:basis-72">
           <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0 text-dim" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
             <circle cx="9" cy="9" r="5.5" />
             <path d="m13.5 13.5 4 4" />
@@ -72,13 +89,13 @@ export default function MarketTable({ quotes, selected, onSelect, showMarket = f
             value={filter}
             onChange={(e) => {
               setFilter(e.target.value);
-              setShown(PAGE);
             }}
             placeholder={t.filter}
             aria-label={t.filterLabel}
             className="w-full min-w-0 bg-transparent text-[15px] outline-none placeholder:text-dim"
           />
         </label>
+        {onNarrow && <Filters quotes={found} value={narrow} onChange={onNarrow} markets={showMarket} />}
         <p className="num ms-auto text-sm text-mist" aria-live="polite">
           {rows.length === quotes.length ? t.companies(quotes.length) : t.shownOf(rows.length, quotes.length)}
         </p>
@@ -116,16 +133,13 @@ export default function MarketTable({ quotes, selected, onSelect, showMarket = f
           </thead>
           <tbody>
             {visible.map((q) => {
-              const isSel = selected === q.symbol;
               return (
                 <tr
                   key={q.tvSymbol}
                   onClick={() => onSelect(q)}
-                  className={`cursor-pointer border-b border-line/60 last:border-b-0 hover:bg-raised/70 ${
-                    isSel ? "bg-raised/70" : ""
-                  }`}
+                  className="cursor-pointer border-b border-line/60 last:border-b-0 hover:bg-raised/70"
                 >
-                  <td className="relative max-w-0 w-[34%] py-[7px] pe-2">
+                  <td className="relative w-full max-w-0 py-[7px] pe-2 sm:w-[34%]">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -171,7 +185,19 @@ export default function MarketTable({ quotes, selected, onSelect, showMarket = f
       </div>
 
       {rows.length === 0 && (
-        <p className="note py-8 text-center">{t.noMatch(filter)}</p>
+        <div className="note space-y-3 py-10 text-center">
+          <p>{filter ? t.noMatch(filter) : t.noneFit}</p>
+          <button
+            type="button"
+            className="ctl border border-line"
+            onClick={() => {
+              setFilter("");
+              onNarrow?.(ALL);
+            }}
+          >
+            {t.clearFilters}
+          </button>
+        </div>
       )}
       {rows.length > shown && (
         <div className="flex gap-2 border-t border-line pt-4">

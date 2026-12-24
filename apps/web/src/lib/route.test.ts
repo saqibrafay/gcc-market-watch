@@ -7,6 +7,8 @@ describe("addresses", () => {
       "#/",
       "#/?by=move&over=w&sieve=1000000000",
       "#/sa/TADAWUL?over=ytd",
+      "#/?in=NOMU&sector=Non-Energy%20Minerals&size=l&day=up",
+      "#/sa/TADAWUL?sector=Finance",
       "#/sa/TADAWUL/2222?strand=1Y",
       "#/replay?week=2026-06-06",
       "#/replay?week=2026-06-06&follow=TADAWUL%3A2222",

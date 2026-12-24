@@ -159,6 +159,17 @@ describe("tradingview parsing", () => {
     expect(cleanName("Gulf Cables and Electrical Industries Group Co.(K.S.C.P)")).toBe(
       "Gulf Cables and Electrical Industries Group",
     );
+    for (const [raw, clean] of [
+      ["Tamdeen Investment Co.,", "Tamdeen Investment"],
+      ["Mair Group - ", "Mair Group"],
+      ["Dubai Insurance CompanyPSC", "Dubai Insurance"],
+      ["Widam Food Company Q. S. C", "Widam Food"],
+      ["Arab Banking Corporation B S C", "Arab Banking Corporation"],
+      ["Osoul Investment Co. (K.S.C.) Closed", "Osoul Investment"],
+      ["PALMS SPORTS PrJSC", "Palms Sports"],
+      ["BBK", "BBK"],
+    ] as const)
+      expect(cleanName(raw)).toBe(clean);
     expect(cleanName("Silah Gulf B.S.C.(c)")).toBe("Silah Gulf");
     expect(cleanName("DHOFAR INTERNATIONAL DEVELOPMENT & INVESTMENT.SAOG")).toBe(
       "Dhofar International Development & Investment",

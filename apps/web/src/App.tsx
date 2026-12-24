@@ -10,6 +10,7 @@ import { allExchanges } from "./lib/markets";
 import { href, useAddress } from "./lib/route";
 import { PERIODS } from "./lib/scale";
 import { addMine } from "./lib/mine";
+import { narrowed, type Narrow } from "./lib/narrow";
 import { PRESETS, verdict, weighHref } from "./lib/weigh";
 import type { Region } from "./pearls/layout";
 import PearlTable from "./pearls/PearlTable";
@@ -19,6 +20,7 @@ import { CompanyHead, CompanyMore, GulfHead, GulfMore, MarketHead, MarketMore, W
 import GulfLedger from "./pages/GulfLedger";
 import MarketLedger from "./pages/MarketLedger";
 import { MineHead, MineLedger, MineMore, useMine } from "./pages/Mine";
+import WeighLedger from "./pages/WeighLedger";
 import { describeWeek, ReplayHead, ReplayLedger, ReplayMore, useReplay } from "./pages/Replay";
 
 const NO_QUOTES: Quote[] = [];
@@ -57,6 +59,8 @@ export default function App() {
   const pans =
     route.page !== "weigh" ? null : route.fresh ? PRESETS[0]! : { left: route.left, right: route.right };
   const panKey = pans ? `${pans.left.join("+")}/${pans.right.join("+")}` : "";
+
+  const onNarrow = useCallback((narrow: Narrow) => setLook({ narrow }), [setLook]);
 
   const replaying = route.page === "replay";
   const onWeek = useCallback((week: string | null) => setLook({ week }), [setLook]);
@@ -98,8 +102,9 @@ export default function App() {
   const view = replaying ? replay.view : table;
 
   useEffect(() => {
-    // The replay scrolls itself to the week in its address.
-    if (!(replaying && look.week)) window.scrollTo({ top: 0 });
+    // The replay scrolls itself to the week in its address, and a filtered list to itself.
+    const listing = !company && (route.page === "overview" || route.page === "country");
+    if (!(replaying && look.week) && !(listing && narrowed(look.narrow))) window.scrollTo({ top: 0 });
     // Only on arriving at a page, not whenever the week changes.
   }, [route.page, market, company?.symbol]);
 
@@ -266,7 +271,9 @@ export default function App() {
       </div>
 
       <main className="ledger">
-        {pans ? null : onMine ? (
+        {pans ? (
+          <WeighLedger pans={pans} quotes={quotes} />
+        ) : onMine ? (
           <MineLedger m={mine} />
         ) : replaying ? (
           <ReplayLedger
@@ -278,13 +285,13 @@ export default function App() {
             }}
           />
         ) : company ? (
-          <CompanyLedger q={company} />
+          <CompanyLedger q={company} quotes={quotes} />
         ) : exchange ? (
-          <MarketLedger {...exchange} quotes={marketQuotes} loading={loading} />
+          <MarketLedger {...exchange} quotes={marketQuotes} loading={loading} narrow={look.narrow} onNarrow={onNarrow} />
         ) : (
-          <GulfLedger quotes={quotes} indices={indices} asOf={asOf} loading={loading} />
+          <GulfLedger quotes={quotes} indices={indices} asOf={asOf} loading={loading} narrow={look.narrow} onNarrow={onNarrow} />
         )}
-        <footer className={`note max-w-[80ch] ${pans ? "" : "mt-16 border-t border-line pt-6"}`}>
+        <footer className="note mt-16 max-w-[80ch] border-t border-line pt-6">
           <p>{t.disclaimer}</p>
         </footer>
       </main>

@@ -1,5 +1,5 @@
 {
-  "$comment": "Exchanges and their main index. Prices for every exchange come from TradingView's screener (tvMarket). yahooSuffix is used only to backfill a year of daily stock history where Yahoo has it. usdPerUnit converts market caps for the cross-GCC heatmap; all GCC currencies except KWD are hard-pegged, KWD is basket-pegged and approximate. hours are scheduled local trading hours (approximate, verify against each exchange; public holidays are not modelled). tickers (optional) is a regex that selects which screener tickers belong to this market: Saudi main-market and Nomu stocks share the TADAWUL prefix, and Nomu tickers are 9xxx. indexMembers selects the constituents of an index (Kuwait's Premier and Main markets). tickerList is an explicit, hand-maintained list for markets the screener cannot tell apart; cite it in tickerListSource. tier \"parallel\" marks second-tier markets.",
+  "$comment": "Exchanges and their main index. Prices for every exchange come from TradingView's screener (tvMarket). yahooSuffix is used only to backfill a year of daily stock history where Yahoo has it. usdPerUnit converts market caps for the cross-GCC heatmap; all GCC currencies except KWD are hard-pegged, KWD is basket-pegged and approximate. hours are scheduled local trading hours, without the short auctions before and after (checked December 2026: Kuwait has closed at 13:00 since October 2025 and Oman at 15:00 since June 2026; public holidays are not modelled). tickers (optional) is a regex that selects which screener tickers belong to this market: Saudi main-market and Nomu stocks share the TADAWUL prefix, and Nomu tickers are 9xxx. indexMembers selects the constituents of an index (Kuwait's Premier and Main markets). tickerList is an explicit, hand-maintained list for markets the screener cannot tell apart; cite it in tickerListSource. tier \"parallel\" marks second-tier markets.",
   "countries": [
     {
       "code": "SA",
@@ -163,7 +163,7 @@
           "tradingDays": "Sun-Thu",
           "index": { "name": "Premier Market", "tvSymbol": "KSE:BKP", "verified": true },
           "website": "https://www.boursakuwait.com.kw",
-          "hours": { "open": "09:00", "close": "12:40" },
+          "hours": { "open": "09:00", "close": "13:00" },
           "utcOffset": 3,
           "short": "Kuwait",
           "indexMembers": "KSE:BKP"
@@ -177,7 +177,7 @@
           "tradingDays": "Sun-Thu",
           "index": { "name": "Main Market", "tvSymbol": "KSE:BKM", "verified": true },
           "website": "https://www.boursakuwait.com.kw",
-          "hours": { "open": "09:00", "close": "12:40" },
+          "hours": { "open": "09:00", "close": "13:00" },
           "utcOffset": 3,
           "short": "Kuwait Main",
           "notIndexMembers": "KSE:BKP",
@@ -226,7 +226,7 @@
           "tradingDays": "Sun-Thu",
           "index": { "name": "MSX 30", "tvSymbol": "MSX:MSX30", "verified": true },
           "website": "https://www.msx.om",
-          "hours": { "open": "10:00", "close": "13:00" },
+          "hours": { "open": "10:00", "close": "15:00" },
           "utcOffset": 4,
           "short": "Oman",
           "excludeTickers": ["RCCI", "OFCI", "DBIH", "NMWI", "NAPI", "HECI", "AMAN", "OMRF"]
@@ -240,7 +240,7 @@
           "tradingDays": "Sun-Thu",
           "index": null,
           "website": "https://www.msx.om",
-          "hours": { "open": "10:00", "close": "13:00" },
+          "hours": { "open": "10:00", "close": "15:00" },
           "utcOffset": 4,
           "short": "Oman Parallel",
           "tier": "parallel",

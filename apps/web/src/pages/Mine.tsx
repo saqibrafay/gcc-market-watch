@@ -118,7 +118,6 @@ export function MineLedger({ m }: { m: Mine }) {
       <MarketTable
         quotes={m.quotes}
         showMarket
-        selected={null}
         onSelect={(q) => {
           window.location.hash = href(q.country, q.exchange, q.symbol);
         }}
