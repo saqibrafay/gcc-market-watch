@@ -8,7 +8,7 @@ Before oil, pearls were the Gulf's market. A pearl merchant, the *tawwash* (طو
 
 This is that table, holding today's stock market: more than 800 companies on 13 markets in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman. A company that lists tomorrow joins by itself.
 
-**[Open the table](https://gccmarketwatch.github.io/)** · [بالعربية](https://gccmarketwatch.github.io/?lang=ar) · free, no login, no server, MIT licensed
+**[Open the table](https://saqibrafay.github.io/gcc-market-watch/)** · [بالعربية](https://saqibrafay.github.io/gcc-market-watch/?lang=ar) · free, no login, no server, MIT licensed
 
 ## How to read it
 
@@ -24,9 +24,9 @@ White for up and black for down is our own rule, not a pearling tradition. The t
 ## Things to do
 
 - **Sieve.** Pick one of seven brass sieves and the small companies drop through the cloth.
-- **Replay the year.** Scroll through [the replay](https://gccmarketwatch.github.io/#/replay) and the months go by, about a week per notch of the wheel. Pearls drift right as a company gains and left as it loses. Each week says what happened and which company moved it most. Click a pearl to follow it: its share price opens as a chart, one bead a week, and everyone else moves below the axis. Point at any week for its date and price. Double-click the pearl to put it back.
-- **String your own.** Pick the Gulf shares you own or follow and [wear them as a necklace](https://gccmarketwatch.github.io/#/mine), the most valuable in the middle. Save it as a picture or share the link. The list stays in your browser.
-- **Weigh.** Put companies or whole countries on the scale. [Aramco against every company in the UAE, Qatar, Kuwait, Bahrain and Oman](https://gccmarketwatch.github.io/#/weigh/TADAWUL%3A2222/AE+QA+KW+BH+OM) is closer than you might think.
+- **Replay the year.** Scroll through [the replay](https://saqibrafay.github.io/gcc-market-watch/#/replay) and the months go by, about a week per notch of the wheel. Pearls drift right as a company gains and left as it loses. Each week says what happened and which company moved it most. Click a pearl to follow it: its share price opens as a chart, one bead a week, and everyone else moves below the axis. Point at any week for its date and price. Double-click the pearl to put it back.
+- **String your own.** Pick the Gulf shares you own or follow and [wear them as a necklace](https://saqibrafay.github.io/gcc-market-watch/#/mine), the most valuable in the middle. Save it as a picture or share the link. The list stays in your browser.
+- **Weigh.** Put companies or whole countries on the scale. [Aramco against every company in the UAE, Qatar, Kuwait, Bahrain and Oman](https://saqibrafay.github.io/gcc-market-watch/#/weigh/TADAWUL%3A2222/AE+QA+KW+BH+OM) is closer than you might think.
 - **See who is new.** Companies that listed in the last 12 months, picked up from the data without anyone adding them.
 - **Sort.** Group pearls by market or sector, or lay them out by how far they moved today, over a week, over a month or this year.
 - **Rest on a pearl** for its price and a chart of the period you are looking at. Click it for the strand, with candles, financials and news underneath.
