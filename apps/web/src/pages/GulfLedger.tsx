@@ -1,4 +1,3 @@
-import Embed from "../components/Embed";
 import IndexList from "../components/IndexList";
 import MarketHours from "../components/MarketHours";
 import Newcomers from "../components/Newcomers";
@@ -57,8 +56,6 @@ export default function GulfLedger({ quotes, indices, asOf, loading }: { quotes:
           </div>
         </section>
       </div>
-
-      <Embed card="gulf" name={t.pictureTitle} />
     </div>
   );
 }

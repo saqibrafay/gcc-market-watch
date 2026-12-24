@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-import Embed from "../components/Embed";
 import MarketTable from "../components/MarketTable";
 import Movers from "../components/Movers";
 import SectorBars from "../components/SectorBars";
@@ -75,8 +74,6 @@ export default function MarketLedger({ country, exchange, quotes, loading }: { c
           </div>
         </section>
       )}
-
-      {quotes.length > 6 && <Embed card={exchange.id} name={t.exchange(exchange)} />}
     </div>
   );
 }

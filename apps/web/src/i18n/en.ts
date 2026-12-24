@@ -278,10 +278,6 @@ export const en = {
     "The pearl merchant, the tawwash (طواش), kept his tools in a red cloth bundle. He graded pearls through a set of pierced sieves, the tus (طوس), and weighed them on a small brass scale. This site does the same with today's companies.",
     "Reading white as a rise and black as a fall is our own idea, not a tradition. It works with any colour vision.",
   ],
-  embedTitle: "Put this table in your README",
-  embedNote: "This picture redraws itself with every price update. Paste the line below into any README, blog or forum that shows images.",
-  embedAlt: (name: string) => `${name} today, as pearls`,
-  copy: "Copy",
   copied: "Copied",
   disclaimer:
     "For information only, not financial advice. Prices come from TradingView's screener and past prices from Yahoo Finance. Both are unofficial, delayed about 15 minutes, and may be wrong. Detailed charts use TradingView Lightweight Charts. Open source under the MIT licence.",
