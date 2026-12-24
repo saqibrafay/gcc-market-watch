@@ -43,18 +43,6 @@ White for up and black for down is our own rule, not a pearling tradition. The t
 
 ![Three months of Saudi Aramco's share price as a strand of pearls](docs/media/strand.jpg)
 
-## Put it in your README
-
-This picture is redrawn with every price update:
-
-[![The Gulf's stock markets today, as pearls](https://gcc-market-watch.github.io/gcc-market-watch/data/cards/gulf.svg)](https://gcc-market-watch.github.io/gcc-market-watch/)
-
-```md
-[![The Gulf's stock markets today, as pearls](https://gcc-market-watch.github.io/gcc-market-watch/data/cards/gulf.svg)](https://gcc-market-watch.github.io/gcc-market-watch/)
-```
-
-It is one plain SVG, with no script and no tracking. For a single market, swap `gulf` for `TADAWUL`, `NOMU`, `DFM`, `ADX`, `QSE`, `BK`, `BKM`, `BHB`, `MSX` or another id from [`markets.json`](config/markets.json).
-
 ## How it works
 
 There is no 3D library and no chart library behind the pearls.
@@ -62,7 +50,7 @@ There is no 3D library and no chart library behind the pearls.
 - **Pearls** are flat squares that a WebGL2 shader lights as spheres, drawn in one call. Lustre, the arched window reflected in each one and the glow from the cloth are computed per pixel. See [`gl.ts`](apps/web/src/pearls/gl.ts).
 - **The cloth** is generated too: weave, uneven yarn and fold creases. There are no image files.
 - **Movement** comes from a small engine that only runs while something is moving. The same pearls carry over from page to page. See [`engine.ts`](apps/web/src/pearls/engine.ts).
-- **Layout** is plain functions with tests: piles, the axis, the heap in a pan and the strand. See [`layout.ts`](apps/web/src/pearls/layout.ts). The README picture above is drawn by the same code.
+- **Layout** is plain functions with tests: piles, the axis, the heap in a pan and the strand. See [`layout.ts`](apps/web/src/pearls/layout.ts).
 - **The replay** pushes more than 600 pearls apart week by week, each starting from where the last left it. See [`drift.ts`](apps/web/src/pearls/drift.ts).
 - **Prices** come from a scheduled GitHub Actions job that writes JSON and publishes the site to GitHub Pages. If one market's source breaks, it keeps its last prices and the others still update.
 - **New companies** need no list. Every run asks for all the stocks on each exchange.
