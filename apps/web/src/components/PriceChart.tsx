@@ -8,6 +8,7 @@ import {
   type Time,
 } from "lightweight-charts";
 import { useEffect, useRef, useState } from "react";
+import { useStrings } from "../i18n";
 import { historyPath, useData, type Bar } from "../lib/data";
 import { useTheme } from "../lib/theme";
 
@@ -25,6 +26,7 @@ type Props = { exchange: string; symbol: string | null; label: string };
 
 /** Daily chart from our own history files. Index → area, stock → candles + volume. */
 export default function PriceChart({ exchange, symbol, label }: Props) {
+  const t = useStrings();
   const el = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [range, setRange] = useState<RangeId>("6M");
@@ -43,10 +45,11 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
         textColor: css("--color-dim"),
-        fontFamily: "Plus Jakarta Sans Variable, sans-serif",
+        fontFamily: '"Instrument Sans Variable", "IBM Plex Sans Arabic", sans-serif',
         fontSize: 12,
         attributionLogo: true,
       },
+      localization: { locale: t.locale },
       grid: {
         vertLines: { visible: false },
         horzLines: { color: css("--color-line") },
@@ -62,8 +65,7 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
     const time = (b: Bar) => b.time as Time;
 
     if (symbol === null) {
-      const up = bars.at(-1)!.close >= bars[0]!.close;
-      const line = up ? css("--color-up-ink") : css("--color-down-ink");
+      const line = css("--color-accent");
       chart
         .addSeries(AreaSeries, {
           lineColor: line,
@@ -76,11 +78,12 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
     } else {
       chart
         .addSeries(CandlestickSeries, {
-          upColor: css("--color-up-ink"),
-          downColor: css("--color-down-ink"),
-          wickUpColor: css("--color-up-ink"),
-          wickDownColor: css("--color-down-ink"),
-          borderVisible: false,
+          upColor: css("--rise"),
+          downColor: css("--fall"),
+          wickUpColor: css("--edge"),
+          wickDownColor: css("--edge"),
+          borderUpColor: css("--edge"),
+          borderDownColor: css("--edge"),
           priceLineVisible: false,
         })
         .setData(bars.map((b) => ({ time: time(b), open: b.open, high: b.high, low: b.low, close: b.close })));
@@ -95,7 +98,7 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
         bars.map((b) => ({
           time: time(b),
           value: b.volume ?? 0,
-          color: b.close >= b.open ? `${css("--color-up")}99` : `${css("--color-down")}99`,
+          color: `${css("--color-dim")}${b.close >= b.open ? "40" : "90"}`,
         })),
       );
     }
@@ -103,7 +106,7 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
       chart.remove();
       chartRef.current = null;
     };
-  }, [bars, symbol, theme]);
+  }, [bars, symbol, theme, t.locale]);
 
   // Apply the selected range whenever data or range changes.
   useEffect(() => {
@@ -113,35 +116,27 @@ export default function PriceChart({ exchange, symbol, label }: Props) {
     const last = new Date(bars.at(-1)!.time);
     const from = new Date(last.getTime() - days * 86_400_000).toISOString().slice(0, 10);
     chart.timeScale().setVisibleRange({ from: from as Time, to: bars.at(-1)!.time as Time });
-  }, [bars, range, theme]);
+  }, [bars, range, theme, t.locale]);
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 pb-2">
-        <p className="text-sm text-mist">{label}</p>
-        <div role="group" aria-label="Chart range" className="flex rounded-lg bg-night p-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1 pb-3">
+        <p className="note">{label}</p>
+        <div role="group" aria-label={t.chartRange} className="flex gap-0.5">
           {RANGES.map((r) => (
-            <button
-              key={r.id}
-              onClick={() => setRange(r.id)}
-              aria-pressed={range === r.id}
-              className={`num rounded px-2.5 py-1 text-xs ${
-                range === r.id ? "bg-raised text-pearl" : "text-dim hover:text-pearl"
-              }`}
-            >
+            <button key={r.id} onClick={() => setRange(r.id)} aria-pressed={range === r.id} className="ctl">
               {r.id}
             </button>
           ))}
         </div>
       </div>
-      <div ref={el} className="h-[360px] w-full sm:h-[420px]">
-        {history.status === "loading" && <p className="pt-24 text-center text-sm text-dim">Loading chart…</p>}
+      <div ref={el} dir="ltr" className="h-[360px] w-full sm:h-[420px]">
+        {history.status === "loading" && <p dir={t.dir} className="pt-24 text-center text-sm text-dim">{t.loadingChart}</p>}
         {(history.status === "missing" || collecting) && (
-          <div className="mx-auto max-w-[46ch] pt-24 text-center">
-            <p className="text-lg font-semibold text-pearl">Price history is still being collected</p>
+          <div dir={t.dir} className="mx-auto max-w-[46ch] pt-24 text-center">
+            <p className="text-lg font-semibold text-ink">{t.chartCollecting}</p>
             <p className="mt-1 text-sm text-mist">
-              No free source has past prices for this one, so we save one trading day at a time. The chart
-              appears after {MIN_BARS} days ({all?.length ?? 0} so far).
+              {t.chartCollectingNote(MIN_BARS, all?.length ?? 0)}
             </p>
           </div>
         )}

@@ -1,0 +1,23 @@
+name: Wrong price or name
+description: A company's price, change, market value, sector or Arabic name looks wrong
+labels: [data]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: Paste the link from your address bar, such as https://…/#/sa/TADAWUL/2222
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it be?
+      description: Prices are delayed by about 15 minutes, so small differences during trading are normal.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you check?
+      description: The exchange's own website is best.

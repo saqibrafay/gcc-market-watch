@@ -1,15 +1,14 @@
 import { useSyncExternalStore } from "react";
 
-// Dark is the default. The choice is kept in localStorage and applied as
-// <html data-theme="…">; index.html sets it before first paint to avoid a flash.
+// Red cloth by day is the default; "dark" is the same table by lamplight. The
+// choice is kept in localStorage and applied as <html data-theme="…">;
+// index.html sets it before first paint to avoid a flash.
 
 export type Theme = "dark" | "light";
-const KEY = "gcc-theme";
+const KEY = "gcc-cloth";
 const listeners = new Set<() => void>();
 
-function read(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
-}
+const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 export function setTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
@@ -28,6 +27,6 @@ export function useTheme(): Theme {
       return () => listeners.delete(cb);
     },
     read,
-    () => "dark",
+    () => "light",
   );
 }

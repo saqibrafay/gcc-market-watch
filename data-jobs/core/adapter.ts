@@ -3,8 +3,12 @@ import type { Announcement, Bar, CountryCode, IndexQuote, Quote } from "./schema
 export type QuotesResult = {
   quotes: Quote[];
   index: IndexQuote | null;
-  /** Today's OHLC per stock symbol, and under "index" for the index. Used to grow history. */
-  todayBars: Record<string, Omit<Bar, "time">>;
+  /**
+   * Latest daily bar per stock symbol, and under "index" for the index. Used to
+   * grow history. Dated by the session it belongs to, which on a holiday or a
+   * weekend is not today.
+   */
+  lastBars: Record<string, Bar>;
   errors: string[];
 };
 
@@ -14,7 +18,8 @@ export interface MarketAdapter {
   exchange: string;
   timezone: string;
   tradingDays: string;
-  fetchQuotes(): Promise<QuotesResult>;
+  /** `known`: tickers saved in earlier runs, so none is dropped for not trading lately. */
+  fetchQuotes(known?: string[]): Promise<QuotesResult>;
   /** Optional backfill of daily stock history, oldest first. [] when unavailable. */
   fetchHistory(symbol: string): Promise<Bar[]>;
   fetchAnnouncements(): Promise<Announcement[]>;

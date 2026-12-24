@@ -20,10 +20,13 @@ export const Quote = z.object({
   currency: z.string().length(3),
   /** TradingView logo id; the image lives at s3-symbol-logo.tradingview.com/<id>.svg. */
   logoId: z.string().optional(),
-  /** % change over the last week, month and year to date. */
+  /** % change over the last week and month, this calendar year, and the last 12 months. */
   perfWeek: z.number().finite().optional(),
   perfMonth: z.number().finite().optional(),
   perfYtd: z.number().finite().optional(),
+  perfYear: z.number().finite().optional(),
+  /** Date it listed, "2026-11-11", where known. */
+  listedOn: z.string().optional(),
   asOf: z.string().datetime(),
   source: z.string().min(1),
 });
@@ -68,6 +71,26 @@ export type IndexQuote = z.infer<typeof IndexQuote>;
 
 export type Bar = { time: string; open: number; high: number; low: number; close: number; volume?: number };
 
+/** Weekly closes for the replay page. See build-replay.ts. */
+export type QuotesFile = {
+  asOf: string;
+  /** Date each market last traded. */
+  sessions?: Record<string, string>;
+  /** Markets whose source failed, and when the prices shown for them were fetched. */
+  stale?: Record<string, string>;
+  quotes: Quote[];
+};
+
+export type Replay = {
+  asOf: string;
+  /** Last day (Saturday) of each week, oldest first. */
+  weeks: string[];
+  /** "TADAWUL:2222" → one close per week, scaled so the latest close is 1000. */
+  companies: Record<string, number[]>;
+  /** Companies left out: too little history, or prices that don't add up. */
+  skipped: number;
+};
+
 export type AdapterHealth = {
   country: CountryCode;
   exchange: string;
@@ -76,23 +99,4 @@ export type AdapterHealth = {
   announcements: number;
   errors: string[];
   checkedAt: string;
-};
-
-export type HeatmapNode = {
-  name: string;
-  children?: HeatmapNode[];
-  // Leaf-only fields
-  symbol?: string;
-  tvSymbol?: string;
-  value?: number;
-  changePct?: number;
-  price?: number;
-  exchange?: string;
-};
-
-export type Heatmap = {
-  asOf: string;
-  /** "marketCap" when every leaf has a market cap, otherwise "equal". */
-  sizedBy: "marketCap" | "equal";
-  root: HeatmapNode;
 };

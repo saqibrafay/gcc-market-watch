@@ -1,7 +1,7 @@
 {
   "name": "gcc-market-watch",
   "private": true,
-  "description": "Open-source, $0 market dashboard for all six GCC exchanges",
+  "description": "Every listed company in the Gulf as a pearl you can sieve, weigh, string and replay",
   "license": "MIT",
   "workspaces": [
     "apps/web",

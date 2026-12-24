@@ -1,32 +1,116 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { StrandRange } from "../pearls/scenes";
 import { countryByCode } from "./markets";
+import { SIEVES, type Period } from "./scale";
+import { MAX_MINE, mineHref } from "./mine";
+import { parsePan, weighHref, type Token } from "./weigh";
 
-/** Hash routes: #/  ·  #/sa  ·  #/ae/ADX  ·  #/sa/TADAWUL/2222 */
+// The address holds everything on show, so any view can be shared as a link:
+//   #/  ·  #/sa  ·  #/ae/ADX  ·  #/sa/TADAWUL/2222  ·  #/replay
+//   #/weigh/TADAWUL:2222/AE+QA  ·  #/mine/TADAWUL:2222+DFM:EMAAR
+// and after a "?": by=sector|move  over=w|m|ytd  sieve=1000000000  strand=1M|1Y  week=2026-06-06  follow=TADAWUL:2222
+
 export type Route =
   | { page: "overview" }
+  | { page: "replay" }
+  | { page: "mine"; /** Companies on the string, or null for the visitor's saved ones. */ ids: Token[] | null }
+  | { page: "weigh"; left: Token[]; right: Token[]; /** Nothing chosen yet, as opposed to both pans emptied. */ fresh?: boolean }
   | { page: "country"; country: string; exchange: string; symbol: string | null };
 
-export function parseRoute(hash: string): Route {
-  const [cc, ex, sym] = hash.replace(/^#\/?/, "").split("/");
+export type Arrange = "markets" | "sectors" | "move";
+export type Look = { arrange: Arrange; period: Period; mesh: number; range: StrandRange; /** Replay week, by its last day. */ week: string | null; /** Replay company being followed, as "TADAWUL:2222". */ follow: string | null };
+export type Address = { route: Route; look: Look };
+
+export const DEFAULT_LOOK: Look = { arrange: "markets", period: "d", mesh: 0, range: "3M", week: null, follow: null };
+
+const decode = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s; // a mangled link still opens the page
+  }
+};
+
+function parseRoute(path: string): Route {
+  const [cc, ex, sym] = path.replace(/^#?\/?/, "").split("/");
+  if (cc === "replay") return { page: "replay" };
+  if (cc === "mine") return { page: "mine", ids: ex === undefined ? null : parsePan(ex, MAX_MINE) };
+  if (cc === "weigh") return ex === undefined ? { page: "weigh", left: [], right: [], fresh: true } : { page: "weigh", left: parsePan(ex), right: parsePan(sym) };
   const country = cc ? countryByCode(cc.toUpperCase()) : undefined;
   if (!country) return { page: "overview" };
   const exchange = country.exchanges.find((e) => e.id === ex?.toUpperCase()) ?? country.exchanges[0]!;
-  return { page: "country", country: country.code, exchange: exchange.id, symbol: sym ? decodeURIComponent(sym) : null };
+  return { page: "country", country: country.code, exchange: exchange.id, symbol: sym ? decode(sym) : null };
+}
+
+function parseLook(query: string): Look {
+  const q = new URLSearchParams(query);
+  const one = <T extends string>(key: string, allowed: readonly T[], fallback: T) => allowed.find((v) => v === q.get(key)) ?? fallback;
+  const by = one("by", ["sector", "move"] as const, "" as "sector");
+  const week = q.get("week");
+  const follow = q.get("follow");
+  return {
+    arrange: by === "sector" ? "sectors" : by === "move" ? "move" : "markets",
+    period: one("over", ["w", "m", "ytd"] as const, "d" as "w"),
+    mesh: SIEVES.find((s) => s === Number(q.get("sieve"))) ?? 0,
+    range: one("strand", ["1M", "1Y"] as const, "3M" as "1M"),
+    week: week && /^\d{4}-\d\d-\d\d$/.test(week) ? week : null,
+    follow: follow && /^\w+:[\w.&-]+$/.test(follow) ? follow : null,
+  };
+}
+
+const samePlace = (a: Route, b: Route) => a.page === b.page && (a.page !== "country" || (b.page === "country" && a.exchange === b.exchange));
+
+/** Reads an address. A plain link (no "?") keeps the arrangement and period you were using. */
+export function parseAddress(hash: string, old: Address = { route: { page: "overview" }, look: DEFAULT_LOOK }): Address {
+  const [path = "", query] = hash.split("?");
+  const route = parseRoute(path);
+  if (query != null) return { route, look: parseLook(query) };
+  return { route, look: { ...old.look, week: null, follow: null, mesh: samePlace(route, old.route) ? old.look.mesh : 0 } };
 }
 
 export function href(country?: string, exchange?: string, symbol?: string | null) {
   if (!country) return "#/";
-  return "#/" + [country.toLowerCase(), exchange, symbol].filter(Boolean).join("/");
+  return "#/" + [country.toLowerCase(), exchange, symbol && encodeURIComponent(symbol)].filter(Boolean).join("/");
 }
 
-export function useRoute(): Route {
-  const [route, setRoute] = useState(() => parseRoute(window.location.hash));
+/** The address of a view. Only choices that show on that page, and differ from the usual, are written. */
+export function formatAddress({ route, look }: Address): string {
+  const q: string[] = [];
+  let path = "#/";
+  if (route.page === "weigh") path = route.fresh ? "#/weigh" : weighHref(route.left, route.right);
+  else if (route.page === "mine") {
+    path = mineHref(route.ids);
+    if (look.period !== "d") q.push(`over=${look.period}`);
+  }
+  else if (route.page === "replay") {
+    path = "#/replay";
+    if (look.week) q.push(`week=${look.week}`);
+    if (look.follow) q.push(`follow=${encodeURIComponent(look.follow)}`);
+  } else if (route.page === "country" && route.symbol) {
+    path = href(route.country, route.exchange, route.symbol);
+    if (look.range !== "3M") q.push(`strand=${look.range}`);
+  } else {
+    if (route.page === "country") path = href(route.country, route.exchange);
+    if (look.arrange === "move") q.push("by=move");
+    else if (look.arrange === "sectors" && route.page === "overview") q.push("by=sector");
+    if (look.period !== "d") q.push(`over=${look.period}`);
+    if (look.mesh) q.push(`sieve=${look.mesh}`);
+  }
+  return q.length ? `${path}?${q.join("&")}` : path;
+}
+
+export function useAddress() {
+  const [at, setAt] = useState(() => parseAddress(window.location.hash));
   useEffect(() => {
-    const on = () => {
-      setRoute(parseRoute(window.location.hash));
-    };
+    const on = () => setAt((old) => parseAddress(window.location.hash, old));
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
-  return route;
+  useEffect(() => {
+    const want = formatAddress(at);
+    // Replaced, not pushed: Back leaves the page instead of undoing each choice.
+    if (want !== (window.location.hash || "#/")) window.history.replaceState(null, "", want);
+  }, [at]);
+  const setLook = useCallback((patch: Partial<Look>) => setAt((old) => ({ ...old, look: { ...old.look, ...patch } })), []);
+  return { ...at, setLook };
 }

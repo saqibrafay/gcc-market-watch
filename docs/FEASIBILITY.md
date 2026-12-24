@@ -94,3 +94,73 @@ Actions; the Yahoo adapter in git history is the fallback for SA, DFM, QA, KW.
 |---|---|---|---|
 | 2026-11-13 | Tadawul | `npm run data`, 10 symbols via Yahoo v8 chart API | 10/10 ok |
 | 2026-11-13 | DFM, ADX, QSE, BK, BHB, MSX | One-symbol curl against Yahoo v8 chart API (`EMAAR.AE`, `FAB.AE`/`.AD`, `ALDAR.AD`, `IHC.AD`, `QNBK.QA`, `NBK.KW`, `ALBH.BH`, `BKMB.OM`, `OTEL.OM`) | DFM, QSE, BK ok; ADX, BHB, MSX no data |
+
+## Parallel markets: update 2026-11-14 (supersedes the table above)
+
+| Market | How its stocks are selected | Stocks | Index |
+|---|---|---|---|
+| Saudi **Nomu** | ticker pattern `9xxx` | top 30 of 116 | `TADAWUL:NOMUC` |
+| **Boursa Kuwait Main Market** | constituents of `KSE:BKM` (Premier = constituents of `KSE:BKP`; 39 + 98 = all 137) | top 30 of 98 | `KSE:BKM` |
+| **MSX Parallel Market** | hand list from msx.om company listing (`Market` = Parallel) | 30 of the 37 the screener carries (MSX lists 51) | none |
+| **ADX Growth Market** | hand list from adx.ae/en/growth-market | 10 (ADX lists 15; FNF, MBME, SAGA, SAWAEED, TNI not carried) | none |
+| **DFM Second Market** | hand list: DFM market code 520 / sector "Private Joint Stock Companies" | 1 (BHM Capital, the only member) | none |
+| **QSE Venture Market** | hand list from qe.com.qa/listed-companies-venture | 1 (Techno Q, the only member) | none |
+| Bahrain Investment Market | not added | its only company, HQ Group (`HOPE`), is not carried by the screener | none |
+
+Hand lists live in `config/markets.json` as `tickerList`, each with a
+`tickerListSource`. **They go stale**: MSX reclassifies yearly (around May),
+and companies graduate to main markets. Re-check each source a few times a year.
+A main market automatically excludes tickers on a sibling's `tickerList`.
+MSX main also excludes Under Monitoring companies and two funds (`excludeTickers`).
+
+## Every symbol: update 2026-11-14
+
+The data job now loads every stock the screener carries, not the top 30 per
+market: 812 companies (Saudi 270, Nomu 115, Kuwait Main 96, ADX 76, QSE 54,
+DFM 53, MSX 41, Kuwait Premier 38, MSX Parallel 37, Bahrain 20, ADX Growth 10,
+DFM Second 1, QSE Venture 1). Cross-listings are still shown once, on the home market.
+
+Cost of doing so:
+- **History files:** 669 (one per stock with any history, plus indices), about
+  10 MB after rounding prices to six significant digits. The whole `data/`
+  folder is redeployed with the site on every run.
+- **First run:** a year of Yahoo history is fetched for each of ~630 stocks
+  that have a Yahoo suffix (a few minutes). Later runs only add today's bar,
+  but in CI they first download the previous history files from the live site.
+- **Screener requests are unchanged:** still one stock request and one index
+  request per market.
+
+## Past prices and other sources: update 2026-12-24
+
+| Source | Result |
+|---|---|
+| Yahoo `*.BH` (Bahrain) | **works now** for 16 of 23 symbols; it returned nothing on 2026-11-13. Added as Bahrain's `yahooSuffix` |
+| Past prices for ADX and MSX | **none found** that are free and usable. MSX's terms also bar republishing. These histories still grow by one bar a day |
+| apilayer (marketstack, fixer) | **not used**: needs a key, and the free tier covers only Saudi Arabia and Qatar |
+
+Two changes to history in `data-jobs/run.ts` and `config/markets.json`:
+
+- A year is fetched again when a stock's last bar is more than 7 days old. Before,
+  a gap between runs left a permanent hole in the chart.
+- KWD is converted at 3.213 USD, not 3.26.
+
+`heatmap.json` is gone: nothing read it any more.
+
+## Arabic names and holidays: update 2026-12-24
+
+**Arabic names.** The screener accepts `"options": {"lang": "ar"}` and then returns
+`description` in Arabic. Checked by eye against the English names:
+
+| Market | Result |
+|---|---|
+| Saudi, Dubai, Abu Dhabi, Kuwait | **works** for most companies |
+| Qatar | **partial**: some are too short to identify ("قطر", "الأول"); the largest are set by hand |
+| Bahrain | **wrong**: names belong to other companies. Turned off with `arabicNames: false` |
+| Oman | none returned |
+
+Sector names exist too (`sector.tr`) but read poorly, so ours are in `i18n/ar.ts`.
+
+**Holidays.** The `time` column is the start of the daily bar the prices belong to.
+On a day without trading it stays at the last session. History is dated by it, and
+the site uses it to say "No trading today". This logic is unit tested; it has not
+yet been seen on a real holiday.

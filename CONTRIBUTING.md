@@ -2,15 +2,28 @@
 
 Thanks for helping. Small, focused pull requests are easiest to review.
 
-1. Fork, then `npm install`.
-2. Make your change. Run `npm run typecheck && npm test && npm run build`.
-3. Open a PR describing what you changed and how you tested it.
+1. Fork, then `npm install` and `npm run data` (a few minutes the first time).
+2. `npm run dev` and make your change.
+3. Run `npm run typecheck && npm test && npm run build`.
+4. Open a pull request saying what changed and how you checked it.
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the parts fit together.
 
 ## Good first contributions
 
-- **Verify a symbol.** Search the `tvSymbol` on TradingView. If the free widget renders it, set `"verified": true` in `config/symbols.json`. If it shows "only available on TradingView", leave it `false` and note it in `docs/FEASIBILITY.md`.
-- **Add tickers** to `config/symbols.json` (top 20 to 30 per exchange).
-- **Write an adapter.** See [docs/ADAPTERS.md](docs/ADAPTERS.md).
+- **Read the Arabic.** The interface was translated without a native reader's
+  review. Corrections to [`ar.ts`](apps/web/src/i18n/ar.ts) are very welcome, however small.
+- **Add an Arabic company name.** Bahrain and Oman have few, and some companies
+  elsewhere have none. Add `nameAr` to the company in `config/symbols.json`,
+  matched by `tvSymbol`. Use the name on the company's own website.
+- **Shorten a clumsy name** the same way, with `name`.
+- **Find past prices** for Abu Dhabi or Oman. We know of no free source.
+- **Add a market or a source.** See [docs/ADAPTERS.md](docs/ADAPTERS.md).
+
+## Words
+
+Every word on the site lives in `apps/web/src/i18n/en.ts` and `ar.ts`. Add to
+both; the type check fails if one is missing. Keep it plain: say what things do.
 
 ## Rules for data sources
 

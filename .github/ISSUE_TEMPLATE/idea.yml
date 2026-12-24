@@ -1,0 +1,11 @@
+name: Idea
+description: Something the table could do
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see or do?
+      description: Say what you'd learn from it. Earlier projects that use pearls, sieves or scales for data are welcome here too.
+    validations:
+      required: true

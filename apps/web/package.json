@@ -6,11 +6,12 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
-    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource-variable/instrument-sans": "^5.2.6",
+    "@fontsource-variable/kufam": "^5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.2.6",
     "d3-hierarchy": "^3.1.2",
     "lightweight-charts": "^5.0.9",
@@ -25,6 +26,7 @@
     "@vitejs/plugin-react": "^5.0.2",
     "tailwindcss": "^4.1.12",
     "typescript": "^5.9.2",
-    "vite": "^7.1.4"
+    "vite": "^7.1.4",
+    "vitest": "^3.2.7"
   }
 }
