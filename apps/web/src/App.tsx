@@ -176,7 +176,7 @@ export default function App() {
         {week === null && <p>{t.inMarket(t.sector(q.sector), t.market(allExchanges.find((x) => x.exchange.id === q.exchange)!.exchange))}</p>}
         {!company && !replaying && (
           <div className="mt-2.5">
-            <PricePreview key={id} q={q} />
+            <PricePreview key={id} q={q} period={shown} />
           </div>
         )}
       </>

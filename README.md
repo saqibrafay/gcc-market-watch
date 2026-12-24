@@ -29,7 +29,7 @@ White for up and black for down is our own rule, not a pearling tradition. The t
 - **Weigh.** Put companies or whole countries on the scale. [Aramco against every company in the UAE, Qatar, Kuwait, Bahrain and Oman](https://gcc-market-watch.github.io/gcc-market-watch/#/weigh/TADAWUL%3A2222/AE+QA+KW+BH+OM) is closer than you might think.
 - **See who is new.** Companies that listed in the last 12 months, picked up from the data without anyone adding them.
 - **Sort.** Group pearls by market or sector, or lay them out by how far they moved today, over a week, over a month or this year.
-- **Rest on a pearl** for its price and a three-month chart. Click it for the strand, with candles, financials and news underneath.
+- **Rest on a pearl** for its price and a chart of the period you are looking at. Click it for the strand, with candles, financials and news underneath.
 - **Sweep** the cloth with your mouse. The pearls roll back.
 - **Filter.** Narrow the full list by market, sector, size and how each company moved today.
 - **Your own time.** Trading hours are shown in the time of the place you are in, or in Riyadh time.
