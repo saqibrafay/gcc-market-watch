@@ -83,6 +83,15 @@ config/markets.json    markets, indices, sources
 docs/                  data sources and how to add one
 ```
 
+## Activity
+
+<a href="https://github.com/saqibrafay/gcc-market-watch/tree/still-counting">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/saqibrafay/gcc-market-watch/raw/still-counting/card-dark.svg">
+    <img alt="saqibrafay/gcc-market-watch activity over the last 28 days. Select to check the numbers." src="https://github.com/saqibrafay/gcc-market-watch/raw/still-counting/card-light.svg">
+  </picture>
+</a>
+
 ## Good first contributions
 
 - **Read the Arabic.** It hasn't been reviewed by a native reader yet.
